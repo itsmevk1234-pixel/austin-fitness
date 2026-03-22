@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Austin Fitness - Premium Gym in Hyderabad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0e27;
+            --secondary: #ff1744;
+            --accent: #ff6b6b;
+            --neon-pink: #ff006e;
+            --neon-cyan: #00d9ff;
+            --neon-purple: #b537f2;
+            --text-dark: #1a1a1a;
+            --text-light: #888888;
+            --bg-dark: #0f1419;
+            --bg-light: #f5f7fa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg-light);
+        }
+
+        /* ANIMATED BACKGROUND ELEMENTS */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 23, 68, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(181, 55, 242, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 23, 68, 0.2);
+            padding: 1rem 2rem;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff1744, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 2px;
+            animation: glitchText 3s infinite;
+        }
+
+        @keyframes glitchText {
+            0%, 100% { text-shadow: 0 0 0 transparent; }
+            50% { text-shadow: 3px 0 0 #00d9ff, -3px 0 0 #ff006e; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff1744, #00d9ff);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* HERO SECTION - Full Width Split Layout */
+        .hero {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1f3a 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 23, 68, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            filter: blur(60px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(181, 55, 242, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+            filter: blur(60px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-50px); }
+        }
+
+        .hero-left {
+            color: #ffffff;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 23, 68, 0.15);
+            border: 1px solid rgba(255, 23, 68, 0.4);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .hero-badge span {
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            animation: slideInLeft 0.8s ease-out;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #ff1744, #00d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: fadeInLeft 0.8s ease-out 0.2s both;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            animation: fadeInLeft 0.8s ease-out 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            background: rgba(255, 23, 68, 0.2);
+            border-color: rgba(255, 23, 68, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff1744, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInLeft 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff1744, #ff6b6b);
+            color: white;
+            box-shadow: 0 15px 40px rgba(255, 23, 68, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 60px rgba(255, 23, 68, 0.5);
+            animation: pulse 0.6s ease-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 25px 60px rgba(255, 23, 68, 0.5); }
+            50% { box-shadow: 0 25px 80px rgba(255, 23, 68, 0.8), 0 0 50px rgba(255, 23, 68, 0.5); }
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ff1744;
+            color: #ff1744;
+        }
+
+        .hero-right {
+            position: relative;
+            z-index: 1;
+            height: 500px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.1), rgba(181, 55, 242, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.2), rgba(181, 55, 242, 0.2));
+            border-color: rgba(255, 23, 68, 0.5);
+            box-shadow: 0 30px 60px rgba(255, 23, 68, 0.3), 0 0 40px rgba(181, 55, 242, 0.2);
+        }
+
+        .hero-card:hover::before {
+            opacity: 1;
+        }
+
+        .hero-card:nth-child(1) {
+            grid-row: span 2;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-card:nth-child(2) {
+            animation: slideInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero-card:nth-child(3) {
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-card:nth-child(4) {
+            animation: slideInUp 0.8s ease-out 0.5s both;
+        }
+
+        .hero-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .hero-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-right {
+                height: 400px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* SERVICES SECTION - Bento Layout */
+        .services {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff1744, #b537f2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .services-bento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            grid-auto-rows: 300px;
+        }
+
+        .service-item {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 23, 68, 0.1);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .service-item:nth-child(1) { animation-delay: 0.1s; }
+        .service-item:nth-child(2) { animation-delay: 0.2s; grid-column: span 2; }
+        .service-item:nth-child(3) { animation-delay: 0.3s; }
+        .service-item:nth-child(4) { animation-delay: 0.4s; }
+        .service-item:nth-child(5) { animation-delay: 0.5s; grid-column: span 2; }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 23, 68, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: all 0.4s;
+        }
+
+        .service-item:hover::before {
+            top: -30%;
+            right: -30%;
+        }
+
+        .service-item:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 40px 80px rgba(255, 23, 68, 0.2);
+            border-color: rgba(255, 23, 68, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .service-item h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* WHY US SECTION - Timeline/Progress Style */
+        .why-us {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1f3a 100%);
+            color: white;
+        }
+
+        .why-us-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .why-us .section-header h2 {
+            background: linear-gradient(135deg, #ffffff, #ff1744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .why-item {
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.1), rgba(181, 55, 242, 0.1));
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 23, 68, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            animation: slideInLeft 0.6s ease-out backwards;
+        }
+
+        .why-item:nth-child(1) { animation-delay: 0.1s; }
+        .why-item:nth-child(2) { animation-delay: 0.2s; }
+        .why-item:nth-child(3) { animation-delay: 0.3s; }
+        .why-item:nth-child(4) { animation-delay: 0.4s; }
+        .why-item:nth-child(5) { animation-delay: 0.5s; }
+        .why-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .why-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.2), rgba(181, 55, 242, 0.2));
+            box-shadow: 0 30px 60px rgba(255, 23, 68, 0.3), 0 0 40px rgba(181, 55, 242, 0.2);
+            border-color: rgba(255, 23, 68, 0.6);
+        }
+
+        .why-item-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff1744, #00d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .why-item h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .why-item p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* TESTIMONIALS SECTION - Carousel Style */
+        .testimonials {
+            padding: 6rem 2rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 23, 68, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .testimonial:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial:nth-child(3) { animation-delay: 0.3s; }
+        .testimonial:nth-child(4) { animation-delay: 0.4s; }
+        .testimonial:nth-child(5) { animation-delay: 0.5s; }
+        .testimonial:nth-child(6) { animation-delay: 0.6s; }
+
+        .testimonial::before {
+            content: '★★★★★';
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1rem;
+            color: #ff1744;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-15px) rotate(-1deg);
+            box-shadow: 0 30px 60px rgba(255, 23, 68, 0.2);
+            border-color: rgba(255, 23, 68, 0.3);
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* CONTACT SECTION - Split Layout */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1f3a 100%);
+            color: white;
+        }
+
+        .contact-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInLeft 0.6s ease-out backwards;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.1s; }
+        .contact-item:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item:nth-child(3) { animation-delay: 0.3s; }
+        .contact-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.2), rgba(181, 55, 242, 0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 23, 68, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.3);
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item p, .contact-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            color: #ff1744;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeInRight 0.6s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 23, 68, 0.5);
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000000;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 23, 68, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff1744;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-right {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .service-item {
+                grid-column: span 1 !important;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">⚡ AUSTIN</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-badge">
+                <span>⭐ 4.7/5 RATED • 67 REVIEWS</span>
+            </div>
+            <h1>UNLEASH YOUR <span class="highlight">ULTIMATE</span> POTENTIAL</h1>
+            <p class="hero-subtitle">
+                Where champions are built. State-of-the-art equipment, world-class trainers, and a community that pushes you to your limits.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">17+</div>
+                    <div class="stat-label">Expert Trainers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Equipment</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5★</div>
+                    <div class="stat-label">Management</div>
+                </div>
+            </div>
+            <div class="cta-buttons">
+                <a href="tel:09581786971" class="btn btn-primary">📞 CALL NOW</a>
+                <a href="#contact" class="btn btn-secondary">LEARN MORE</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="icon">💪</div>
+                <h3>Premium Equipment</h3>
+                <p>Latest generation machines & free weights for complete training</p>
+            </div>
+            <div class="hero-card">
+                <div class="icon">👨‍🏫</div>
+                <h3>Expert Guidance</h3>
+                <p>Certified trainers ready to craft your perfect fitness journey</p>
+            </div>
+            <div class="hero-card">
+                <div class="icon">✨</div>
+                <h3>Clean & Hygienic</h3>
+                <p>Pristine facilities maintained to highest standards</p>
+            </div>
+            <div class="hero-card">
+                <div class="icon">🏆</div>
+                <h3>Results Driven</h3>
+                <p>Real transformations. Real community. Real success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>Comprehensive fitness solutions tailored to your goals</p>
+        </div>
+
+        <div class="services-bento">
+            <div class="service-item">
+                <div class="service-icon">🏋️</div>
+                <h3>Personal Training</h3>
+                <p>1-on-1 sessions customized to your fitness level and goals</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🎥</div>
+                <h3>Online Classes</h3>
+                <p>Live & on-demand training accessible from anywhere, anytime</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🧘</div>
+                <h3>Group Classes</h3>
+                <p>High-energy sessions in a motivating community atmosphere</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Advanced body composition analysis and performance metrics</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🥗</div>
+                <h3>Nutrition Plan</h3>
+                <p>Expert dietary guidance to maximize your training results</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US SECTION -->
+    <section class="why-us" id="why-us">
+        <div class="why-us-content">
+            <div class="section-header">
+                <h2>Why Choose Austin Fitness?</h2>
+                <p>What our members love about us</p>
+            </div>
+
+            <div class="why-us-grid">
+                <div class="why-item">
+                    <div class="why-item-number">17+</div>
+                    <h3>Expert Trainers</h3>
+                    <p>Highly knowledgeable professionals passionate about your success</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-number">8+</div>
+                    <h3>Premium Equipment</h3>
+                    <p>Latest generation machines and top-quality free weights</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-number">5★</div>
+                    <h3>Top Management</h3>
+                    <p>Professional facility management and excellent member support</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-number">⚡</div>
+                    <h3>Powered Performance</h3>
+                    <p>Discipline + Results = Transformation in every session</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-number">😊</div>
+                    <h3>Community Vibe</h3>
+                    <p>Supportive atmosphere where everyone belongs and thrives</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-number">✨</div>
+                    <h3>Hygienic Pride</h3>
+                    <p>Spotlessly clean facilities maintained to perfection daily</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>Member Stories</h2>
+            <p>Real feedback from our incredible community</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p class="testimonial-text">"The trainers here changed my life. Their knowledge and passion is unmatched. I've never seen results like this!"</p>
+                <p class="testimonial-author">- Fitness Enthusiast</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Amazing equipment and impeccable cleanliness. The management goes above and beyond to maintain quality."</p>
+                <p class="testimonial-author">- Dedicated Member</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"The friendly environment makes working out fun. Incredible transformation in just 3 months!"</p>
+                <p class="testimonial-author">- Success Story</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Professional trainers, solid equipment, fair prices. Everything you need for serious fitness!"</p>
+                <p class="testimonial-author">- Regular Member</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"The discipline maintained here is exceptional. It's a serious gym for serious athletes."</p>
+                <p class="testimonial-author">- Dedicated Athlete</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Membership requirement keeps out casual crowds. Perfect for focused, disciplined training!"</p>
+                <p class="testimonial-author">- Serious Trainer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="section-header" style="text-align: left;">
+                    <h2>GET IN TOUCH</h2>
+                    <p>Ready to start your transformation? Contact us now!</p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>GACHIBOWLI DLFA, 57, Near RADISSON HOTEL<br>APHB Colony, HIG/A, Hyderabad, Telangana 500032</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <a href="tel:09581786971">+91 9581 786 971</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">💳</div>
+                    <div>
+                        <h4>Payments</h4>
+                        <p>Debit Cards • Credit Cards • NFC Payments</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div>
+                        <h4>Hours</h4>
+                        <p>Mon-Fri: 6:00 AM - 10:00 PM<br>Sat-Sun: 7:00 AM - 9:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="+91 9XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea placeholder="Tell us about your fitness goals..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">SEND MESSAGE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Austin Fitness. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem;">Transform your life. Join Austin Fitness today. 💪</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header blur on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.borderBottomColor = 'rgba(255, 23, 68, 0.4)';
+            } else {
+                header.style.borderBottomColor = 'rgba(255, 23, 68, 0.2)';
+            }
+        });
+    </script>
+</body>
+</html>
